@@ -377,8 +377,8 @@ body { font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; background
     <div id="emp-home" class="page active">
       <div class="page-title">我的假期</div>
       <div class="stats-grid">
-        <div class="stat-card"><div class="stat-label">可用特休（天）</div><div class="stat-val green" id="emp-remain">—</div></div>
-        <div class="stat-card"><div class="stat-label">已使用（含審核中）</div><div class="stat-val orange" id="emp-used">—</div></div>
+        <div class="stat-card"><div class="stat-label" id="emp-remain-lbl">可用特休（天）</div><div class="stat-val green" id="emp-remain">—</div></div>
+        <div class="stat-card"><div class="stat-label" id="emp-used-lbl">已使用（含審核中）</div><div class="stat-val orange" id="emp-used">—</div></div>
       </div>
       <div class="section-title" style="margin-top:.25rem;">我的假單紀錄</div>
       <div style="display:flex;gap:.5rem;margin-bottom:.6rem;">
@@ -1274,6 +1274,10 @@ async function loadEmpHome() {
   var remain = quota - usedDays;
   document.getElementById('emp-remain').textContent = _hasQuota ? remain.toFixed(1) : '未設定';
   document.getElementById('emp-used').textContent = usedDays.toFixed(1);
+  // v184：標題帶年度（民國），跨年自動換
+  var _roc = thisYear - 1911;
+  document.getElementById('emp-remain-lbl').textContent = _roc + ' 年可用特休（天）';
+  document.getElementById('emp-used-lbl').textContent = _roc + ' 年已使用（含審核中）';
   filterEmpLeaves();
 }
 
@@ -2573,7 +2577,7 @@ async function loadCalendar() {
     .or('proxy_emp_no.eq.' + currentUser.emp_no + ',proxy_name.eq.' + normName(currentUser.name)).eq('status','approved');
   proxyLeaves = proxyRes.data || [];
   var dbg = document.getElementById('cal-debug');
-  if (dbg) dbg.textContent = 'v183';
+  if (dbg) dbg.textContent = 'v184';
   renderCalendar();
 }
 
