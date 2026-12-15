@@ -1754,6 +1754,10 @@ async function confirmLeave() {
   if (subtype !== '產假' && startDate.slice(0,4) !== endDate.slice(0,4)) {
     errEl.textContent='假別天數以年度計算，跨年請分兩張申請（12/31 前一張、1/1 後一張）'; errEl.style.display='block'; return;
   }
+  // v183：特休申請截止日（依送出日，人事於設定頁維護）
+  await loadLeaveRules();
+  var _acMsg = annualCutoffMsg(subtype, startDate);
+  if (_acMsg) { errEl.textContent = _acMsg; errEl.style.display='block'; return; }
   // v162：假別天數上限檢查
   var _applyEmpNo = applyEmpNo();
   var _ovr = isQuotaOverride();
@@ -1887,6 +1891,10 @@ async function doSubmitLeave() {
   if (type === '休假' && startDate.slice(0,4) !== endDate.slice(0,4)) {
     errEl.textContent='特休跨年請分兩張申請'; errEl.style.display='block'; return;
   }
+  // v183：二次防線：特休申請截止日
+  await loadLeaveRules();
+  var _acMsg2 = annualCutoffMsg(subtype, startDate);
+  if (_acMsg2) { errEl.textContent = _acMsg2; errEl.style.display='block'; return; }
   const reviewerType = getReviewerType(emp);
   // 代理人防呆：有填名字但沒點選建議（proxyData 為空）→ 用「姓名精準 + 在職」反查補員編，
   // 確保 proxy_emp_no 一定帶得到，代理人 LINE 通知才發得出去。在職員工無同名，最多對到一位。
@@ -2565,7 +2573,7 @@ async function loadCalendar() {
     .or('proxy_emp_no.eq.' + currentUser.emp_no + ',proxy_name.eq.' + normName(currentUser.name)).eq('status','approved');
   proxyLeaves = proxyRes.data || [];
   var dbg = document.getElementById('cal-debug');
-  if (dbg) dbg.textContent = 'v182';
+  if (dbg) dbg.textContent = 'v183';
   renderCalendar();
 }
 
@@ -3743,6 +3751,7 @@ async function commitAnnualLeave() {
 // 開關：app_settings.leave_quota_enforce（on 才硬擋；off 只顯示資訊）
 var LEAVE_RULES = null;
 var QUOTA_ENFORCE = false;
+var ANNUAL_CUTOFF = {};  // v183：{ '2026': '2026-12-11' } 該年度特休最後可送出日（含當天）
 var _pendingQuotaWarning = null;  // v164：送出時存到假單，給主管看
 var QUOTA_EVENT_KIND_SUBS = { '孕產':['產假','產檢假'], '配偶孕產':['陪產檢及陪產假'], '結婚':['婚假'], '喪':['喪假'] };
 var FUNERAL_DAYS = [
@@ -3763,6 +3772,17 @@ async function loadLeaveRules(force) {
   LEAVE_RULES = r.data || [];
   var s = await sb.from('app_settings').select('value').eq('key','leave_quota_enforce').maybeSingle();
   QUOTA_ENFORCE = !!(s.data && s.data.value === 'on');
+  var ac = await sb.from('app_settings').select('key,value').like('key','annual_cutoff_%');
+  ANNUAL_CUTOFF = {};
+  (ac.data||[]).forEach(function(x){ ANNUAL_CUTOFF[x.key.replace('annual_cutoff_','')] = x.value; });
+}
+function rocYMD(d){ var p = d.split('-'); return (parseInt(p[0],10)-1911) + '/' + p[1] + '/' + p[2]; }
+// v183：特休截止：送出日 > 截止日 → 擋（不提供人事略過）
+function annualCutoffMsg(subtype, startDate) {
+  if (subtype !== '特別休假' || !startDate) return '';
+  var y = startDate.slice(0,4), c = ANNUAL_CUTOFF[y];
+  if (!c || todayYMD() <= c) return '';
+  return (parseInt(y,10)-1911) + ' 年度特休已於 ' + rocYMD(c) + ' 截止申請，不能再請。如有疑問請洽人事。';
 }
 function rulesFor(subtype, dateStr) {
   return (LEAVE_RULES||[]).filter(function(r){
@@ -4497,7 +4517,45 @@ async function renderQuotaSettings() {
         ? '<b style="color:#379392;">開啟</b>（超過上限會擋下）'
         : '<b style="color:#e67e22;">關閉</b>（只顯示剩餘天數，不擋）') + '</div>' +
       '<button class="qbtn" style="background:' + (QUOTA_ENFORCE ? '#EE7785' : '#379392') + ';" onclick="toggleQuotaEnforce()">' + (QUOTA_ENFORCE ? '關閉檢查' : '開啟檢查') + '</button>' +
-    '</div>';
+    '</div>' +
+    annualCutoffCard();
+}
+// v183：特休申請截止日設定
+function annualCutoffCard() {
+  var ys = Object.keys(ANNUAL_CUTOFF).sort().reverse();
+  var list = ys.length ? ys.map(function(y){
+    return '<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);font-size:14px;">' +
+      '<span>' + (parseInt(y,10)-1911) + ' 年度特休：<b>' + rocYMD(ANNUAL_CUTOFF[y]) + '</b> 後不能再送</span>' +
+      '<button class="qbtn" style="background:#EE7785;padding:4px 10px;" onclick="delAnnualCutoff(\'' + y + '\')">取消</button></div>';
+  }).join('') : '<div style="font-size:13px;color:var(--muted);">尚未設定</div>';
+  var cy = new Date().getFullYear() - 1911;
+  return '<div class="qcard">' +
+    '<div style="font-weight:700;margin-bottom:6px;">特休申請截止日</div>' +
+    '<div style="font-size:13px;color:var(--muted);margin-bottom:8px;">設定日（含當天）以前送出的該年度特休照常；隔天起就不能再送該年度的特休（依送出日判斷，已送出的假單不受影響）。</div>' +
+    list +
+    '<div style="display:flex;gap:8px;align-items:center;margin-top:8px;">' +
+      '<input type="number" id="qset-ac-year" value="' + cy + '" style="width:80px;"> <span style="font-size:13px;">年度</span>' +
+      '<input type="date" id="qset-ac-date" style="flex:1;">' +
+      '<button class="qbtn" onclick="saveAnnualCutoff()">儲存</button></div>' +
+  '</div>';
+}
+async function saveAnnualCutoff() {
+  var ry = parseInt(document.getElementById('qset-ac-year').value, 10);
+  var d = document.getElementById('qset-ac-date').value;
+  if (!ry || ry < 100 || !d) { alert('請填年度（民國）與截止日'); return; }
+  var y = String(ry + 1911);
+  if (!confirm('確定設定 ' + ry + ' 年度特休截止日為 ' + rocYMD(d) + '？\n' + rocYMD(d) + ' 之後就不能再送 ' + ry + ' 年度特休。')) return;
+  var r = await sb.from('app_settings').upsert({ key: 'annual_cutoff_' + y, value: d }).select();
+  if (r.error || !r.data || r.data.length !== 1) { alert('儲存失敗：' + (r.error ? r.error.message : '沒有權限')); return; }
+  await loadLeaveRules(true);
+  renderQuotaSettings();
+}
+async function delAnnualCutoff(y) {
+  if (!confirm('確定取消 ' + (parseInt(y,10)-1911) + ' 年度特休截止日？取消後同仁又可以送該年度特休。')) return;
+  var r = await sb.from('app_settings').delete().eq('key', 'annual_cutoff_' + y).select();
+  if (r.error || !r.data || r.data.length !== 1) { alert('取消失敗：' + (r.error ? r.error.message : '沒有權限')); return; }
+  await loadLeaveRules(true);
+  renderQuotaSettings();
 }
 async function saveNewRuleDate() {
   var nd = document.getElementById('qset-date').value;
