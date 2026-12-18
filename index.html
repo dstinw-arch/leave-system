@@ -1269,7 +1269,7 @@ async function notifyChairmanAssist(r) {
 // ═══════════ v185：年度特休天數確認 ═══════════
 // 每年 1/1 起，同仁登入時跳出確認視窗；未確認者每次登入都跳。紀錄存 annual_leave_confirm（只增不改）
 // action：confirmed 已確認／question 有疑問（通知人事、暫停跳出）／resolved 人事已處理（下次登入再跳）
-var ALC_FROM_YEAR = 2027;   // 116 年度起才啟用
+var ALC_FROM_YEAR = 2027;   // 要確認的年度：今年與此年取較大者（115 年底就先確認 116 年度）
 var ALC = null;             // { year, days, last }
 function alcRocDate(ds){ if(!ds) return '—'; var p=String(ds).slice(0,10).split('-'); return (parseInt(p[0],10)-1911)+'/'+p[1]+'/'+p[2]; }
 function alcRocTime(ts){ var d=new Date(ts), z=function(n){return String(n).padStart(2,'0');}; return (d.getFullYear()-1911)+'/'+z(d.getMonth()+1)+'/'+z(d.getDate())+' '+z(d.getHours())+':'+z(d.getMinutes()); }
@@ -1278,8 +1278,8 @@ function alcEsc(t){ return String(t==null?'':t).replace(/[&<>"']/g,function(c){r
 async function checkAnnualConfirm() {
   ALC = null;
   var bar = document.getElementById('alc-bar'); bar.className = 'alc-bar'; bar.textContent = '';
-  var y = new Date().getFullYear();
-  if (y < ALC_FROM_YEAR || !currentUser) return;
+  var y = Math.max(new Date().getFullYear(), ALC_FROM_YEAR);
+  if (!currentUser) return;
   var q = await sb.from('annual_leave_quota').select('days').eq('emp_no', currentUser.emp_no).eq('year', y).maybeSingle();
   if (q.error || !q.data || q.data.days == null) return;   // 天數未設定：不跳
   var c = await sb.from('annual_leave_confirm').select('action,note,created_at')
@@ -1375,7 +1375,7 @@ function renderAlcHr() {
     '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">' +
       '<select class="qsel" style="width:110px;" onchange="ALC_HR.filter=\'\';loadAlcHr(parseInt(this.value,10))">' +
         yrs.map(function(v){ return '<option value="'+v+'"'+(v===y?' selected':'')+'>'+(v-1911)+' 年度</option>'; }).join('') + '</select>' +
-      '<span style="font-size:12px;color:var(--muted);">' + (new Date().getFullYear() < ALC_FROM_YEAR ? (ALC_FROM_YEAR-1911)+'/1/1 起同仁登入才會跳出確認視窗' : '點上方色塊可篩選') + '</span>' +
+      '<span style="font-size:12px;color:var(--muted);">' + '點上方色塊可篩選' + '</span>' +
     '</div>' +
     '<div class="alc-sum">' +
       ['ok','q','none'].map(function(k){ return '<div style="background:'+TAG[k][1]+';'+(f&&f!==k?'opacity:.45;':'')+'" onclick="ALC_HR.filter=(ALC_HR.filter===\''+k+'\'?\'\':\''+k+'\');renderAlcHr()"><b>'+n[k]+'</b>'+TAG[k][0]+'</div>'; }).join('') +
@@ -2746,7 +2746,7 @@ async function loadCalendar() {
     .or('proxy_emp_no.eq.' + currentUser.emp_no + ',proxy_name.eq.' + normName(currentUser.name)).eq('status','approved');
   proxyLeaves = proxyRes.data || [];
   var dbg = document.getElementById('cal-debug');
-  if (dbg) dbg.textContent = 'v185';
+  if (dbg) dbg.textContent = 'v186';
   renderCalendar();
 }
 
