@@ -138,6 +138,27 @@ body { font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; background
 
 .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:500; display:none; align-items:center; justify-content:center; padding:1rem; }
 .modal-overlay.show { display:flex; }
+/* v185：年度特休確認 */
+#alc-modal { align-items:flex-end; padding:0; }
+#alc-modal .modal { max-width:480px; border-radius:22px 22px 0 0; padding:1.4rem 1.25rem 1.6rem; }
+.alc-h { font-size:19px; font-weight:700; color:var(--primary-dark); margin-bottom:2px; }
+.alc-sub { font-size:13px; color:var(--muted); margin-bottom:12px; }
+.alc-big { display:flex; align-items:baseline; gap:6px; background:#e3f6f0; border-radius:14px; padding:12px 14px; margin-bottom:10px; }
+.alc-big b { font-size:40px; line-height:1; color:var(--primary); }
+.alc-info { font-size:13px; margin:0 0 14px; padding-left:18px; line-height:1.9; }
+.alc-btn1 { width:100%; padding:13px; border:none; border-radius:999px; background:var(--primary); color:#fff; font-size:15px; font-weight:700; font-family:inherit; cursor:pointer; }
+.alc-btn2 { width:100%; padding:12px; margin-top:8px; border:1.5px solid #EE7785; border-radius:999px; background:#fff; color:#d9536a; font-size:15px; font-weight:700; font-family:inherit; cursor:pointer; }
+.alc-later { display:block; margin:8px auto 0; padding:8px 14px; border:none; background:none; color:var(--muted); font-size:13px; font-family:inherit; cursor:pointer; }
+.alc-bar { margin:.2rem 0 .8rem; border-radius:10px; padding:9px 12px; font-size:13px; display:none; }
+.alc-bar.ok { display:block; background:#e3f6f0; color:var(--primary); }
+.alc-bar.q { display:block; background:#fdeaec; color:#a33; }
+.alc-bar.wait { display:block; background:#eef3fb; color:#2f5e98; cursor:pointer; }
+.alc-sum { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:.6rem 0; }
+.alc-sum div { border-radius:12px; padding:10px; color:#fff; cursor:pointer; }
+.alc-sum b { display:block; font-size:26px; line-height:1.1; }
+.alc-row { background:#fff; border-radius:10px; padding:9px 11px; margin-bottom:7px; display:flex; flex-wrap:wrap; gap:4px 10px; align-items:center; font-size:13px; box-shadow:0 2px 6px rgba(46,44,39,.06); }
+.alc-tag { margin-left:auto; border-radius:999px; padding:2px 10px; font-size:12px; font-weight:700; color:#fff; }
+.alc-note { flex-basis:100%; background:#fdeaec; border-radius:8px; padding:6px 9px; color:#a33; }
 .modal { background:#fff; border-radius:14px; padding:1.5rem; width:100%; max-width:420px; max-height:90vh; overflow-y:auto; }
 .modal-title { font-size:1rem; font-weight:700; color:var(--primary-dark); margin-bottom:1rem; }
 .modal-body { font-size:13px; line-height:2; color:var(--text); }
@@ -380,6 +401,7 @@ body { font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; background
         <div class="stat-card"><div class="stat-label" id="emp-remain-lbl">可用特休（天）</div><div class="stat-val green" id="emp-remain">—</div></div>
         <div class="stat-card"><div class="stat-label" id="emp-used-lbl">已使用（含審核中）</div><div class="stat-val orange" id="emp-used">—</div></div>
       </div>
+      <div class="alc-bar" id="alc-bar" onclick="if(this.classList.contains('wait'))alcOpen()"></div>
       <div class="section-title" style="margin-top:.25rem;">我的假單紀錄</div>
       <div style="display:flex;gap:.5rem;margin-bottom:.6rem;">
         <select id="emp-filter-status" onchange="filterEmpLeaves()" style="flex:1;padding:7px 10px;border:1.5px solid var(--border);border-radius:7px;font-size:12px;font-family:inherit;background:#fff;-webkit-appearance:none;appearance:none;background-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2210%22 height=%226%22%3E%3Cpath d=%22M0 0l5 6 5-6z%22 fill=%22%235a7a65%22/%3E%3C/svg%3E');background-repeat:no-repeat;background-position:right 8px center;padding-right:24px;">
@@ -615,6 +637,7 @@ body { font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; background
         <div style="display:flex;gap:6px;margin-bottom:.6rem;">
           <button class="qtab" id="qtab-ov" onclick="quotaTab('ov')">額度總覽</button>
           <button class="qtab" id="qtab-ev" onclick="quotaTab('ev')">事件紀錄</button>
+          <button class="qtab" id="qtab-cf" onclick="quotaTab('cf')">特休確認</button>
           <button class="qtab" id="qtab-set" onclick="quotaTab('set')">設定</button>
         </div>
         <div id="qbar-ov" style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -633,6 +656,7 @@ body { font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; background
       </div>
       <div id="qpane-ov" style="padding:0 1rem 80px;">載入中...</div>
       <div id="qpane-ev" style="padding:0 1rem 80px;display:none;"></div>
+      <div id="qpane-cf" style="padding:0 1rem 80px;display:none;"></div>
       <div id="qpane-set" style="padding:0 1rem 80px;display:none;"></div>
     </div>
 
@@ -872,6 +896,11 @@ body { font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; background
   <nav class="bottom-nav" id="bottom-nav"></nav>
 </div>
 
+<!-- v185：年度特休確認 -->
+<div class="modal-overlay" id="alc-modal">
+  <div class="modal" id="alc-sheet"></div>
+</div>
+
 <div class="modal-overlay" id="modal-review">
   <div class="modal">
     <div class="modal-title" id="modal-review-title">審核假單</div>
@@ -1021,6 +1050,7 @@ function initApp() {
   initQuotaApply();
   updateSubtype();
   loadEmpHome();
+  checkAnnualConfirm();  // v185
   const today = new Date().toISOString().split('T')[0];
   document.getElementById('apply-start-date').value = today;
   document.getElementById('apply-end-date').value = today;
@@ -1234,6 +1264,145 @@ async function notifyChairmanAssist(r) {
     if (currentUser && no === currentUser.emp_no) continue; // 自己代為登錄的不用通知自己
     try { await notifyEmployee(no, msg); } catch(e) { console.warn('人事協辦通知失敗', no, e); }
   }
+}
+
+// ═══════════ v185：年度特休天數確認 ═══════════
+// 每年 1/1 起，同仁登入時跳出確認視窗；未確認者每次登入都跳。紀錄存 annual_leave_confirm（只增不改）
+// action：confirmed 已確認／question 有疑問（通知人事、暫停跳出）／resolved 人事已處理（下次登入再跳）
+var ALC_FROM_YEAR = 2027;   // 116 年度起才啟用
+var ALC = null;             // { year, days, last }
+function alcRocDate(ds){ if(!ds) return '—'; var p=String(ds).slice(0,10).split('-'); return (parseInt(p[0],10)-1911)+'/'+p[1]+'/'+p[2]; }
+function alcRocTime(ts){ var d=new Date(ts), z=function(n){return String(n).padStart(2,'0');}; return (d.getFullYear()-1911)+'/'+z(d.getMonth()+1)+'/'+z(d.getDate())+' '+z(d.getHours())+':'+z(d.getMinutes()); }
+function alcEsc(t){ return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+
+async function checkAnnualConfirm() {
+  ALC = null;
+  var bar = document.getElementById('alc-bar'); bar.className = 'alc-bar'; bar.textContent = '';
+  var y = new Date().getFullYear();
+  if (y < ALC_FROM_YEAR || !currentUser) return;
+  var q = await sb.from('annual_leave_quota').select('days').eq('emp_no', currentUser.emp_no).eq('year', y).maybeSingle();
+  if (q.error || !q.data || q.data.days == null) return;   // 天數未設定：不跳
+  var c = await sb.from('annual_leave_confirm').select('action,note,created_at')
+    .eq('emp_no', currentUser.emp_no).eq('year', y).order('created_at', { ascending:false }).limit(1);
+  if (c.error) { console.warn('特休確認讀取失敗', c.error); return; }
+  ALC = { year: y, days: parseFloat(q.data.days), last: (c.data && c.data[0]) || null };
+  alcBar();
+  if (!ALC.last || ALC.last.action === 'resolved') alcOpen();
+}
+function alcBar() {
+  var bar = document.getElementById('alc-bar'), roc = ALC.year - 1911, a = ALC.last && ALC.last.action;
+  bar.className = 'alc-bar';
+  if (a === 'confirmed') { bar.classList.add('ok'); bar.textContent = '✓ 你已於 ' + alcRocTime(ALC.last.created_at) + ' 確認 ' + roc + ' 年度特休天數'; }
+  else if (a === 'question') { bar.classList.add('q'); bar.textContent = '你提出的 ' + roc + ' 年度特休疑問已送給人事，處理完會再請你確認'; }
+  else { bar.classList.add('wait'); bar.textContent = roc + ' 年度特休天數尚未確認，點這裡確認'; }
+}
+function alcOpen(ask) {
+  if (!ALC) return;
+  var roc = ALC.year - 1911, sh = document.getElementById('alc-sheet');
+  if (ask) {
+    sh.innerHTML =
+      '<div class="alc-h">特休天數有疑問</div>' +
+      '<div class="alc-sub">請說明哪裡有疑問，送出後人事會與你聯繫。</div>' +
+      '<textarea id="alc-why" placeholder="例如：我去年有留停，天數好像沒扣到" style="width:100%;min-height:90px;padding:10px;border:1.5px solid var(--border);border-radius:10px;font-family:inherit;font-size:16px;margin-bottom:6px;"></textarea>' +
+      '<div id="alc-err" class="error-msg">請填寫疑問說明</div>' +
+      '<button class="alc-btn1" id="alc-send" onclick="alcSubmit(\'question\')">送出給人事</button>' +
+      '<button class="alc-later" onclick="alcOpen()">返回</button>';
+  } else {
+    sh.innerHTML =
+      '<div class="alc-h">請確認 ' + roc + ' 年度特休天數</div>' +
+      '<div class="alc-sub">新年度特休已更新，請核對後點選。</div>' +
+      '<div class="alc-big"><b>' + fmtD(ALC.days) + '</b><span>天</span></div>' +
+      '<ul class="alc-info"><li>到職日：' + alcRocDate(currentUser.hire_date) + '</li><li>年資計算到 ' + roc + '/12/31</li></ul>' +
+      '<button class="alc-btn1" id="alc-ok" onclick="alcSubmit(\'confirmed\')">本人已確認特休天數無誤</button>' +
+      '<button class="alc-btn2" onclick="alcOpen(true)">天數有疑問</button>' +
+      '<button class="alc-later" onclick="alcClose()">稍後再確認</button>';
+  }
+  document.getElementById('alc-modal').classList.add('show');
+}
+function alcClose() { document.getElementById('alc-modal').classList.remove('show'); }
+async function alcSubmit(action) {
+  var note = null;
+  if (action === 'question') {
+    note = document.getElementById('alc-why').value.trim();
+    if (!note) { document.getElementById('alc-err').style.display = 'block'; return; }
+  }
+  var btn = document.getElementById(action === 'question' ? 'alc-send' : 'alc-ok');
+  if (btn) { btn.disabled = true; btn.textContent = '送出中…'; }
+  var r = await sb.from('annual_leave_confirm').insert({ emp_no: currentUser.emp_no, year: ALC.year, days: ALC.days, action: action, note: note })
+    .select('action,note,created_at').single();
+  if (r.error) {
+    if (btn) { btn.disabled = false; btn.textContent = '重試'; }
+    alert('送出失敗，請稍後再試：' + r.error.message); return;
+  }
+  ALC.last = r.data; alcClose(); alcBar();
+  if (action === 'question') {
+    var msg = '[特休確認] ❓ 同仁對特休天數有疑問\n' + (currentUser.unit_name || '') + ' ' + currentUser.name +
+      '\n' + (ALC.year - 1911) + ' 年度特休：' + fmtD(ALC.days) + ' 天\n疑問：' + note +
+      '\n請開啟系統「額度管理 → 特休確認」處理';
+    for (var no of CHAIRMAN_ASSIST_NOTIFY) {
+      try { await notifyEmployee(no, msg); } catch(e) { console.warn('特休疑問通知失敗', no, e); }
+    }
+  }
+}
+
+// 人事：特休確認狀態
+var ALC_HR = { year: null, rows: [], filter: '' };
+async function loadAlcHr(year) {
+  var pane = document.getElementById('qpane-cf');
+  var y = year || ALC_HR.year || Math.max(new Date().getFullYear(), ALC_FROM_YEAR);
+  ALC_HR.year = y;
+  pane.innerHTML = '<div class="empty-hint">載入中...</div>';
+  var e = await sb.from('employees').select('emp_no,name,unit_id,unit_name').eq('is_active', true).limit(5000);
+  var q = await sb.from('annual_leave_quota').select('emp_no,days').eq('year', y).limit(5000);
+  var c = await sb.from('annual_leave_confirm').select('emp_no,action,note,created_at,by_emp_no').eq('year', y).order('created_at', { ascending:true }).limit(10000);
+  if (e.error || q.error || c.error) { pane.innerHTML = '<div class="empty-hint">讀取失敗，請重試</div>'; return; }
+  var qm = {}; (q.data||[]).forEach(function(x){ qm[x.emp_no] = parseFloat(x.days); });
+  var last = {}; (c.data||[]).forEach(function(x){ last[x.emp_no] = x; });  // 依時間排序，最後一筆為目前狀態
+  var rows = (e.data||[]).filter(function(x){ return qm[x.emp_no] != null; }).map(function(x){
+    var l = last[x.emp_no], st = (!l || l.action === 'resolved') ? 'none' : (l.action === 'confirmed' ? 'ok' : 'q');
+    return { emp_no:x.emp_no, name:x.name, unit_id:x.unit_id, unit_name:x.unit_name, days:qm[x.emp_no], st:st, last:l };
+  });
+  sortEmpsByUnit(rows);
+  ALC_HR.rows = rows;
+  renderAlcHr();
+}
+function renderAlcHr() {
+  var y = ALC_HR.year, rows = ALC_HR.rows, f = ALC_HR.filter;
+  var n = { ok:0, q:0, none:0 }; rows.forEach(function(r){ n[r.st]++; });
+  var TAG = { ok:['已確認','#379392'], q:['有疑問','#EE7785'], none:['尚未確認','#4F86C6'] };
+  var yrs = []; for (var i = ALC_FROM_YEAR; i <= Math.max(new Date().getFullYear(), ALC_FROM_YEAR) + 1; i++) yrs.push(i);
+  var html =
+    '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">' +
+      '<select class="qsel" style="width:110px;" onchange="ALC_HR.filter=\'\';loadAlcHr(parseInt(this.value,10))">' +
+        yrs.map(function(v){ return '<option value="'+v+'"'+(v===y?' selected':'')+'>'+(v-1911)+' 年度</option>'; }).join('') + '</select>' +
+      '<span style="font-size:12px;color:var(--muted);">' + (new Date().getFullYear() < ALC_FROM_YEAR ? (ALC_FROM_YEAR-1911)+'/1/1 起同仁登入才會跳出確認視窗' : '點上方色塊可篩選') + '</span>' +
+    '</div>' +
+    '<div class="alc-sum">' +
+      ['ok','q','none'].map(function(k){ return '<div style="background:'+TAG[k][1]+';'+(f&&f!==k?'opacity:.45;':'')+'" onclick="ALC_HR.filter=(ALC_HR.filter===\''+k+'\'?\'\':\''+k+'\');renderAlcHr()"><b>'+n[k]+'</b>'+TAG[k][0]+'</div>'; }).join('') +
+    '</div>';
+  var list = rows.filter(function(r){ return !f || r.st === f; });
+  if (!rows.length) html += '<div class="empty-hint">' + (y-1911) + ' 年度特休天數尚未寫入</div>';
+  else if (!list.length) html += '<div class="empty-hint">沒有符合的同仁</div>';
+  html += list.map(function(r){
+    var t = TAG[r.st];
+    return '<div class="alc-row"><b>' + alcEsc(r.name) + '</b><span style="color:var(--muted);">' + alcEsc(r.unit_name||'') + '・' + fmtD(r.days) + ' 天' +
+      (r.last && r.st !== 'none' ? '・' + alcRocTime(r.last.created_at) : '') + '</span>' +
+      '<span class="alc-tag" style="background:' + t[1] + '">' + t[0] + '</span>' +
+      (r.st === 'q' ? '<div class="alc-note">疑問：' + alcEsc(r.last.note) + '</div>' +
+        '<button class="qbtn" style="background:#379392;" onclick="alcResolve(\'' + r.emp_no + '\',this)">已處理，請同仁重新確認</button>' : '') +
+      '</div>';
+  }).join('');
+  document.getElementById('qpane-cf').innerHTML = html;
+}
+async function alcResolve(empNo, btn) {
+  var r = ALC_HR.rows.find(function(x){ return x.emp_no === empNo; });
+  if (!r) return;
+  if (!confirm('確定已處理 ' + r.name + ' 的疑問？\n（特休天數如需修改，請先到「年假總覽／人員管理」改好）\n同仁下次登入會再跳出確認視窗。')) return;
+  btn.disabled = true;
+  var ins = await sb.from('annual_leave_confirm').insert({ emp_no: empNo, year: ALC_HR.year, days: r.days, action: 'resolved', note: null }).select();
+  if (ins.error) { btn.disabled = false; alert('更新失敗：' + ins.error.message); return; }
+  try { await notifyEmployee(empNo, '[特休確認] 你提出的 ' + (ALC_HR.year-1911) + ' 年度特休疑問人事已處理，請重新登入系統確認天數。'); } catch(e) {}
+  loadAlcHr();
 }
 
 // 假單送出時通知代理人
@@ -2577,7 +2746,7 @@ async function loadCalendar() {
     .or('proxy_emp_no.eq.' + currentUser.emp_no + ',proxy_name.eq.' + normName(currentUser.name)).eq('status','approved');
   proxyLeaves = proxyRes.data || [];
   var dbg = document.getElementById('cal-debug');
-  if (dbg) dbg.textContent = 'v184';
+  if (dbg) dbg.textContent = 'v185';
   renderCalendar();
 }
 
@@ -4015,7 +4184,7 @@ var _qovOver = {};
 var _qovEmps = [], _qovCols = [], _qovUsed = {}, _qovQuota = {}, _qevList = [], _qevUsed = {}, _qevEmpMap = {}, _qevEditing = null;
 
 function quotaTab(t) {
-  ['ov','ev','set'].forEach(function(k){
+  ['ov','ev','cf','set'].forEach(function(k){
     document.getElementById('qtab-'+k).classList.toggle('on', k === t);
     document.getElementById('qpane-'+k).style.display = (k === t) ? 'block' : 'none';
   });
@@ -4024,6 +4193,7 @@ function quotaTab(t) {
   if (t === 'ov') loadQuotaOverview();
   if (t === 'ev') loadQuotaEvents();
   if (t === 'set') renderQuotaSettings();
+  if (t === 'cf') loadAlcHr();
 }
 
 function sortEmpsByUnit(list) {
