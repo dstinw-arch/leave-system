@@ -1336,9 +1336,8 @@ async function alcSubmit(action) {
   }
   ALC.last = r.data; alcClose(); alcBar();
   if (action === 'question') {
-    var msg = '[特休確認] ❓ 同仁對特休天數有疑問\n' + (currentUser.unit_name || '') + ' ' + currentUser.name +
-      '\n' + (ALC.year - 1911) + ' 年度特休：' + fmtD(ALC.days) + ' 天\n疑問：' + note +
-      '\n請開啟系統「額度管理 → 特休確認」處理';
+    // v187：LINE 不顯示姓名、單位與疑問內容，詳情到系統查看
+    var msg = '[特休確認] ❓ 有同仁對 ' + (ALC.year - 1911) + ' 年度特休天數提出疑問\n請開啟系統「額度管理 → 特休確認」查看';
     for (var no of CHAIRMAN_ASSIST_NOTIFY) {
       try { await notifyEmployee(no, msg); } catch(e) { console.warn('特休疑問通知失敗', no, e); }
     }
@@ -2746,7 +2745,7 @@ async function loadCalendar() {
     .or('proxy_emp_no.eq.' + currentUser.emp_no + ',proxy_name.eq.' + normName(currentUser.name)).eq('status','approved');
   proxyLeaves = proxyRes.data || [];
   var dbg = document.getElementById('cal-debug');
-  if (dbg) dbg.textContent = 'v186';
+  if (dbg) dbg.textContent = 'v187';
   renderCalendar();
 }
 
