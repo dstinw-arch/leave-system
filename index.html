@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#1C5E45">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="請假系統">
+  <meta name="apple-mobile-web-app-title" content="人事系統">
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="apple-touch-icon" sizes="192x192" href="icon-192x192.png">
-<title>請假系統</title>
+<title>人事系統</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root {
@@ -187,6 +187,36 @@ body { font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; background
   transition:width .26s cubic-bezier(.4,0,.2,1)}.modtabs button.on::after{width:100%}.modcount{background:var(--gold);color:var(--primary-dark);font-size:9.5px;font-weight:700;
   min-width:15px;height:15px;line-height:15px;border-radius:999px;padding:0 4px;text-align:center}.sec-row{display:flex;align-items:center;justify-content:space-between;margin:1.1rem 0 .5rem}.editsw{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-size:12px;color:var(--muted);font-weight:600;user-select:none}.editsw #editlbl{transition:color .2s}.editsw .sw{position:relative;display:inline-block}.editsw input{position:absolute;opacity:0;width:0;height:0}.sw-track{display:block;width:38px;height:22px;border-radius:999px;background:#d8d2c2;transition:background .22s}.sw-knob{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .22s}.editsw input:checked+.sw-track{background:var(--primary)}.editsw input:checked+.sw-track .sw-knob{left:18px}.stat-sub{font-size:10px;color:var(--muted);margin-top:2px}.hint{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5}.cert-item{background:var(--card);border-radius:var(--radius);padding:.85rem 1rem;margin-bottom:.55rem;box-shadow:0 1px 4px rgba(0,0,0,.06);border-left:4px solid var(--border)}.cert-item.pending{border-left-color:var(--warning)}.cert-item.approved{border-left-color:var(--success)}.cert-item.rejected{border-left-color:var(--danger)}.cert-head{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;margin-bottom:.35rem}.cert-name{font-size:13.5px;font-weight:600;flex:1;line-height:1.45}.badge{font-size:10px;padding:3px 10px;border-radius:999px;font-weight:700;white-space:nowrap;flex-shrink:0}.badge-basic{background:#e4f0e8;color:var(--primary-dark)}.badge-other{background:#f5efe0;color:#8a6d1f}.badge-none{background:#f0eee8;color:var(--muted)}.badge-train{background:#e8eef5;color:#3c5a78}.cert-meta{font-size:11.5px;color:var(--muted);line-height:1.75}.cert-actions{display:flex;gap:.5rem;margin-top:.6rem}.tblwrap{background:var(--card);border-radius:var(--radius);box-shadow:0 1px 4px rgba(0,0,0,.07);overflow:auto;max-height:400px;margin-bottom:.75rem}.tblwrap table{border-collapse:collapse;width:100%;font-size:11.5px;white-space:nowrap}.tblwrap th{background:var(--primary);color:#fff;padding:8px 9px;text-align:left;position:sticky;top:0;font-weight:600;font-size:11px;z-index:2}.tblwrap td{padding:7px 9px;border-bottom:1px solid #f0ece2}.tblwrap tbody tr:nth-child(even){background:#fbfaf6}.tblwrap td.num{text-align:right;font-variant-numeric:tabular-nums}.money{font-weight:700;color:var(--primary-dark)}.capped{color:var(--danger);font-weight:700}.yes{color:var(--primary);font-weight:700}.no{color:var(--danger);font-weight:700}.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.chip{font-size:11px;padding:5px 11px;border-radius:999px;border:1.5px solid var(--border);background:#fafafa;cursor:pointer;font-family:inherit;color:var(--text)}.chip.on{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:600}.note{background:#fffbe9;border:1px solid #f0e2b6;border-radius:10px;padding:.7rem .85rem;font-size:11.5px;color:#7a6320;line-height:1.7;margin-bottom:.8rem}.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:var(--primary-dark);color:#fff;padding:11px 22px;border-radius:999px;font-size:13px;z-index:900;opacity:0;transition:opacity .25s;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.3)}.toast.show{opacity:1}.linebox{background:#e8f5e9;border:1px solid #b7dcbb;border-radius:10px;padding:.7rem .85rem;font-size:11.5px;color:#255c2a;line-height:1.7;margin-top:.7rem}.linebox b{display:block;margin-bottom:3px}.ugroup{background:var(--card);border-radius:var(--radius);box-shadow:0 1px 4px rgba(0,0,0,.07);overflow:hidden;margin-bottom:.7rem}.uhead{display:flex;align-items:center;gap:8px;background:var(--primary);color:#fff;padding:.55rem .85rem}.ucode{font-size:10px;background:rgba(255,255,255,.22);padding:2px 7px;border-radius:5px;font-variant-numeric:tabular-nums}.uname{font-size:13px;font-weight:700;flex:1}.usum{font-size:10.5px;opacity:.9;white-space:nowrap}.prow{display:flex;align-items:center;gap:8px;padding:.55rem .85rem;border-bottom:1px solid #f2efe6}.prow:last-child{border-bottom:none}.prow.onleave{background:#fbf6f6}.pname{flex:1;font-size:13px;font-weight:600;line-height:1.35;min-width:0}.pmeta{display:block;font-size:10.5px;color:var(--muted);font-weight:400}.pcnt{font-size:15px;font-weight:700;color:var(--primary);width:42px;text-align:right;font-variant-numeric:tabular-nums}.pcnt span{font-size:9.5px;color:var(--muted);font-weight:400;margin-left:1px}.pamt{font-size:14px;font-weight:700;color:var(--primary-dark);width:60px;text-align:right;font-variant-numeric:tabular-nums}.pamt.max{color:var(--warning)}.prow.onleave .pamt{color:var(--muted);font-size:12px;font-weight:600}.recbtn{padding:5px 12px;font-size:11.5px;border:none;border-radius:6px;cursor:pointer;font-family:inherit;font-weight:600;white-space:nowrap}.recbtn.edit{background:#e8f0e9;color:var(--primary-dark)}.recbtn.del{background:#f8d7da;color:#842029}.mgcard{background:var(--card);border-radius:10px;padding:.85rem 1rem;margin-bottom:.6rem;box-shadow:0 1px 4px rgba(0,0,0,.06)}.mghead{display:flex;align-items:center;gap:7px;margin-bottom:.55rem}.mghead b{font-size:14px}.mghead span{font-size:11px;color:var(--muted)}.mgstat{margin-left:auto;font-size:10px;background:#d1f0e0;color:#0f5132;padding:2px 8px;border-radius:20px}.mgrow{display:flex;gap:.5rem;align-items:center;margin-bottom:.4rem}.mgrow select{flex:1;padding:6px 8px;border:1.5px solid var(--border);border-radius:6px;font-size:12px;font-family:inherit;background:#fafafa;appearance:none}.mgoff{padding:6px 12px;border:none;border-radius:6px;background:#f8d7da;color:#842029;font-size:11px;font-family:inherit;font-weight:600;cursor:pointer}.mgnew{background:#f4f9f5;border:1px dashed var(--primary-light);border-radius:8px;padding:.5rem .6rem;margin-top:.2rem}.mgfield{flex:1}.mgfield label{display:block;font-size:10.5px;color:var(--muted);margin-bottom:2px}.mgfield input{width:100%;padding:6px 8px;border:1.5px solid var(--border);border-radius:6px;font-size:12px;font-family:inherit;background:#fff}.newtag{background:var(--primary);color:#fff;font-size:8.5px;padding:1px 5px;border-radius:4px;margin-left:2px;vertical-align:middle}.mgsave{padding:6px 14px;border:none;border-radius:6px;background:var(--primary);color:#fff;font-size:11px;font-family:inherit;font-weight:600;cursor:pointer;align-self:flex-end;height:32px}
 
+/* ═══════════ 教育訓練模組樣式 v189 ═══════════ */
+.modtabs small{font-size:11px;font-weight:400;letter-spacing:0}
+#p-train{max-width:760px;margin:0 auto;font-size:16px;line-height:1.6}
+#p-train h3{font-size:16px;color:var(--primary-dark);margin:18px 0 8px}
+#p-train button,#p-train select,#p-train input,#p-train textarea{font-family:inherit;font-size:16px;color:inherit}
+#p-train .btn-submit{color:#fff;min-height:48px;margin-top:10px}#p-train .btn-submit.ln{background:#fff;color:var(--primary);border:1.5px solid var(--primary);box-shadow:none}
+.tr-tag{display:inline-block;border-radius:999px;padding:2px 11px;font-size:13px;font-weight:700;white-space:nowrap}
+.tr-p{background:var(--primary);color:#fff}.tr-f{background:var(--danger);color:#fff}.tr-n{background:var(--gold);color:var(--primary-dark)}.tr-b{background:#3b6cab;color:#fff}
+.tr-mut{color:#6f6a5e;font-size:14px}
+.tr-note{background:#e3f6f0;color:var(--primary-dark);border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:12px}.tr-note.w{background:#fdeaec;color:#8a2f3b}
+.tr-info{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:8px 0}.tr-info dt{color:#6f6a5e}.tr-info dd{font-weight:600}
+.tr-row{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}.tr-row:last-child{border:0}.tr-row>:last-child{margin-left:auto}
+.tr-prog{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+.tr-bar{height:10px;background:var(--border);border-radius:9px;overflow:hidden}.tr-bar i{display:block;height:100%;background:#379392;border-radius:9px}
+.tr-stem{font-weight:700;font-size:17px;white-space:pre-line;margin-bottom:8px}
+.tr-op{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1.5px solid var(--border);border-radius:10px;margin-bottom:8px}label.tr-op{cursor:pointer}
+.tr-op input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--primary)}.tr-op:has(input:checked),.tr-op.ok{background:#e3f6f0;border-color:var(--primary)}.tr-op.ok{font-weight:700}
+.tr-miss{box-shadow:0 0 0 3px #EE7785 !important}
+.tr-score{text-align:center;padding:24px 16px}.tr-score strong{display:block;font-size:76px;line-height:1.1;color:var(--primary)}.tr-score.no strong{color:var(--danger)}
+.tr-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.tr-stats button{border:0;border-radius:14px;padding:12px 6px;color:#fff !important;min-height:84px;cursor:pointer}.tr-stats b{display:block;font-size:30px;line-height:1.15}.tr-stats button.on{box-shadow:0 0 0 3px #fff,0 0 0 6px #4F86C6}
+.tr-filt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.tr-filt>*{flex:1 1 150px}
+#p-train select,#p-train input:not([type=radio]):not([type=file]),#p-train textarea{min-height:46px;padding:8px 10px;border:1.5px solid var(--border);border-radius:8px;background:#fff;width:100%;min-width:0}
+#p-train textarea{display:block;line-height:1.5;resize:vertical;field-sizing:content}
+.tr-ub{display:grid;grid-template-columns:5.6em 1fr 4em;gap:10px;align-items:center;padding:5px 0;font-size:15px}.tr-ub span:last-child{text-align:right}
+.tr-fl{margin-bottom:12px}.tr-fl>label{display:block;font-weight:600;margin-bottom:4px;font-size:15px}
+.tr-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 12px}
+.tr-eo{display:grid;grid-template-columns:2.2em 1fr;align-items:center;margin-top:6px}
+.tr-lk{border:0;background:none;color:#2f5e98 !important;text-decoration:underline;padding:10px 4px;cursor:pointer}.tr-lk.d{color:var(--danger) !important}
+.tr-file{display:block;text-align:center;border:2px dashed #379392;border-radius:12px;padding:20px 12px;background:#e3f6f0;color:var(--primary-dark);font-weight:700;cursor:pointer}.tr-file input{position:absolute;opacity:0;width:1px;height:1px}
+
 /* ===== 出差單列印（排版式設計・黑白印表機最佳化）===== */
 #trip-print { display:none; }
 #trip-print.on {
@@ -339,7 +369,7 @@ body { font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; background
   <div class="login-card">
     <div class="login-hero">
       <div class="login-hero-inner">
-        <div class="login-title">員工請假系統</div>
+        <div class="login-title">人事系統</div>
       </div>
     </div>
     <div class="form-group">
@@ -381,9 +411,10 @@ body { font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; background
         <div class="modtabs">
           <button id="ms-leave" class="on" onclick="switchModule('leave')">請假</button>
           <button id="ms-cert" onclick="switchModule('cert')">證照<span class="modcount" id="ms-badge" style="display:none">0</span></button>
+          <button id="ms-train" onclick="switchModule('train')"><span>教育訓練<small id="ms-train-sfx">(尚未開放)</small></span></button>
         </div>
       </div>
-      <div class="topbar-title" id="topbar-title">請假系統</div>
+      <div class="topbar-title" id="topbar-title">人事系統</div>
       <div class="topbar-user">
         <div class="topbar-avatar" id="topbar-avatar">？</div>
         <div class="topbar-user-text">
@@ -891,6 +922,9 @@ body { font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; background
       <button class="btn-submit" style="background:#fff;color:var(--primary);border:1.5px solid var(--primary);box-shadow:none" onclick="certExportCheck()">匯出 CSV</button>
     </div>
 
+    <!-- ═══════════ 教育訓練 v189 ═══════════ -->
+    <div id="p-train" class="page"></div>
+
   </div>
 
   <nav class="bottom-nav" id="bottom-nav"></nav>
@@ -1046,6 +1080,11 @@ async function doLogout() {
 }
 
 function initApp() {
+  // v189：重新登入一律從「請假」開始
+  CERT_MODULE = 'leave';
+  ['leave','cert','train'].forEach(function(k){ document.getElementById('ms-'+k).classList.toggle('on', k==='leave'); });
+  showPage('emp-home');
+  Train.reset();
   buildNav();
   initQuotaApply();
   updateSubtype();
@@ -2745,7 +2784,7 @@ async function loadCalendar() {
     .or('proxy_emp_no.eq.' + currentUser.emp_no + ',proxy_name.eq.' + normName(currentUser.name)).eq('status','approved');
   proxyLeaves = proxyRes.data || [];
   var dbg = document.getElementById('cal-debug');
-  if (dbg) dbg.textContent = 'v187';
+  if (dbg) dbg.textContent = 'v189';
   renderCalendar();
 }
 
@@ -4883,10 +4922,12 @@ function certCalc(empNo, asOf){
 
 // ── 模組切換 ──
 async function switchModule(m){
+  if(CERT_MODULE==='train' && !Train.leaveOk()) return;
   CERT_MODULE = m;
   document.getElementById('ms-leave').classList.toggle('on', m==='leave');
   document.getElementById('ms-cert').classList.toggle('on', m==='cert');
-  var tt=document.getElementById('topbar-title'); if(tt) tt.textContent = (m==='cert'?'證照系統':'請假系統');
+  document.getElementById('ms-train').classList.toggle('on', m==='train');
+  if(m==='train'){ await Train.open(); return; }
   if(m==='leave'){
     buildNav();
     showPage('emp-home', document.getElementById('bnav-emp-home'));
@@ -4896,6 +4937,7 @@ async function switchModule(m){
   document.getElementById('bottom-nav').innerHTML = '';
   cToast('載入證照資料中…');
   await ensureCertData();
+  if(CERT_MODULE!=='cert') return;  // v189：載入途中已切到別的分頁
   buildCertNav();
 }
 function certBadgeCount(){
@@ -5341,6 +5383,278 @@ async function saveEmpDetail(btn){
   }
   CERT_LOADED=false; // 證照統計/法規下次進入時重讀最新職等
 }
+
+
+/* ═══════════════════════ 教育訓練模組 v189 ═══════════════════════
+   資料表 train_* 不開放前端直接讀寫，一律呼叫 train_ 開頭的資料庫函式；
+   正解在截止前不會送到前端，計分在資料庫做。 */
+var Train = (function(){
+  var T = { home:null, view:'home', exam:null, qs:[], picks:[], last:null, rep:null, repId:'', fs:'', fu:'', kw:'', edit:null, dirty:false };
+  var GO_ADMIN = [['home','📝','我的測驗'],['scores','📊','成績'],['manage','🗂️','測驗管理']];
+  function E(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return '&#'+c.charCodeAt(0)+';'; }); }
+  function $(i){ return document.getElementById(i); }
+  function box(){ return $('p-train'); }
+  function roc(d){ if(!d) return '未設定'; var p=d.split('-'); return (p[0]-1911)+'年'+(+p[1])+'月'+(+p[2])+'日'; }
+  function rocT(t){ if(!t) return ''; var s=new Date(t).toLocaleString('sv-SE',{timeZone:'Asia/Taipei'}); return (s.slice(0,4)-1911)+'/'+s.slice(5,7)+'/'+s.slice(8,16); }
+  function range(x){ return roc(x.start_date)+'至'+roc(x.end_date); }
+  async function rpc(fn,args){
+    var r = await sb.rpc(fn,args||{});
+    if(r.error) throw new Error(r.error.message||'連線失敗，請再試一次');
+    return r.data;
+  }
+  var busy=false;
+  async function run(fn){ if(busy) return; busy=true; try{ await fn(); }catch(e){ console.error(e); alert(e.message||'發生錯誤，請再試一次'); } finally{ busy=false; } }
+
+  // ── 進入模組 ──
+  function label(){ var s=$('ms-train-sfx'); if(s) s.style.display = (T.home && T.home.all) ? 'none' : ''; }
+  async function open(){
+    $('bottom-nav').innerHTML=''; showPage('p-train');
+    box().innerHTML='<div class="empty-hint">載入中…</div>';
+    try{ T.home=await rpc('train_home'); }catch(e){ if(CERT_MODULE==='train') box().innerHTML='<div class="card">載入失敗：'+E(e.message)+'</div>'; return; }
+    if(CERT_MODULE!=='train') return;
+    label(); go('home',true);
+  }
+  function nav(){
+    var items = T.home.admin ? GO_ADMIN : [GO_ADMIN[0]];
+    var cur = {exam:'home',result:'home',review:'home',edit:'manage'}[T.view]||T.view;
+    $('bottom-nav').innerHTML = items.map(function(n){ return '<button class="bnav'+(n[0]===cur?' active':'')+'" data-tr="go" data-v="'+n[0]+'"><span class="bnav-icon">'+n[1]+'</span>'+n[2]+'</button>'; }).join('');
+  }
+  function show(v,html){ T.view=v; if(T.home.allowed) nav(); else $('bottom-nav').innerHTML=''; box().innerHTML=html; window.scrollTo(0,0); }
+  function leaveOk(){ if(T.view==='edit' && T.dirty && !confirm('有修改還沒儲存，確定離開？')) return false; T.dirty=false; return true; }
+  async function go(v,fresh){
+    if(!T.home.allowed) return show('home','<div class="card"><div class="page-title">教育訓練尚未開放</div><p>目前僅開放管理部同仁使用，開放後會另行通知。</p></div>');
+    if(!fresh) T.home=await rpc('train_home');
+    if(v==='home') show('home',vHome());
+    else if(v==='manage') show('manage',vManage());
+    else if(v==='scores') await scores();
+  }
+  function ex(id){ return T.home.exams.find(function(x){ return x.id===id; }); }
+  var ST={draft:['草稿','tr-n'],soon:['尚未開始','tr-b'],open:['進行中','tr-p'],closed:['已截止','tr-f']};
+  function tag(s){ return '<span class="tr-tag '+ST[s][1]+'">'+ST[s][0]+'</span>'; }
+
+  // ── 同仁：我的測驗 ──
+  function vHome(){
+    var L=T.home.exams.filter(function(x){ return x.state!=='draft'; });
+    return '<div class="page-title">我的測驗</div>'+(L.length?L.map(function(x){
+      var pass=x.tries.some(function(t){return t.passed;}), n=x.tries.length;
+      var mark=!x.take?'<span class="tr-tag tr-n">不需應考</span>':pass?'<span class="tr-tag tr-p">已及格</span>':n?'<span class="tr-tag tr-f">未及格</span>':'<span class="tr-tag tr-n">未作答</span>';
+      var act = x.state==='closed' ? '<button class="btn-submit" data-tr="review" data-id="'+x.id+'">查看題目與正解</button>'
+        : x.state==='soon' ? '<div class="tr-note" style="margin:0">'+roc(x.start_date)+'開始作答</div>'
+        : !x.take ? '' : pass ? '<div class="tr-note" style="margin:0">你已及格，不需要再考。截止後可回來查看正解。</div>'
+        : '<button class="btn-submit" data-tr="exam" data-id="'+x.id+'">'+(n?'重新測驗':'開始測驗')+'</button>';
+      return '<div class="card">'+mark+'<h3 style="font-size:19px;margin-top:8px">'+E(x.title)+'</h3><dl class="tr-info"><dt>期間</dt><dd>'+range(x)+'</dd><dt>題數</dt><dd>'+x.n+' 題單選</dd><dt>及格</dt><dd>'+x.pass_score+' 分，未及格可重考</dd></dl>'+act+
+        (n?'<h3>我的作答紀錄</h3>'+x.tries.map(function(t,i){ return '<div class="tr-row"><b>第 '+(i+1)+' 次</b><span class="tr-mut">'+rocT(t.at)+'</span><span><b>'+t.score+' 分</b> <span class="tr-tag '+(t.passed?'tr-p">及格':'tr-f">未及格')+'</span></span></div>'; }).join(''):'')+'</div>';
+    }).join(''):'<div class="card tr-mut">目前沒有開放中的測驗。</div>');
+  }
+  function heads(qs){ var p=null,k=0; return qs.map(function(q){ var h=q.part!==p; if(h){ p=q.part; k=0; } k++; return {h:h&&q.part?'<h3>'+E(q.part)+'</h3>':'', n:k}; }); }
+  function saveKey(){ return 'train_'+T.exam.id+'_'+currentUser.emp_no; }
+  async function exam(id){
+    T.exam=ex(id); T.qs=await rpc('train_questions_get',{p_exam:id}); T.picks=[];
+    try{ var o=JSON.parse(localStorage.getItem(saveKey())||'[]'); if(Array.isArray(o)&&o.length===T.qs.length) T.picks=o; }catch(e){}
+    var H=heads(T.qs);
+    show('exam','<div class="page-title">'+E(T.exam.title)+'</div><div class="tr-prog"><div class="tr-mut" id="tr-pt"></div><div class="tr-bar"><i id="tr-pb"></i></div></div>'+
+      T.qs.map(function(q,i){ return H[i].h+'<div class="card" id="tr-q'+i+'" role="group" aria-labelledby="tr-s'+i+'"><div class="tr-stem" id="tr-s'+i+'">'+H[i].n+'. '+E(q.stem)+'</div>'+q.options.map(function(o,k){
+        return '<label class="tr-op"><input type="radio" name="tr-r'+i+'" data-q="'+i+'" value="'+(k+1)+'"'+(T.picks[i]===k+1?' checked':'')+'><span>('+(k+1)+')</span><span>'+E(o)+'</span></label>'; }).join('')+'</div>'; }).join('')+
+      '<button class="btn-submit" data-tr="submit">交卷</button><button class="btn-submit ln" data-tr="go" data-v="home">先離開（保留已選答案）</button>');
+    prog();
+  }
+  function prog(){ var n=T.qs.filter(function(q,i){return T.picks[i];}).length; $('tr-pt').textContent='已作答 '+n+'／'+T.qs.length+' 題'; $('tr-pb').style.width=(n/T.qs.length*100)+'%'; }
+  async function submit(){
+    var miss=T.qs.map(function(q,i){return i;}).filter(function(i){return !T.picks[i];});
+    document.querySelectorAll('.tr-miss').forEach(function(e){ e.classList.remove('tr-miss'); });
+    if(miss.length){ miss.forEach(function(i){ $('tr-q'+i).classList.add('tr-miss'); }); $('tr-q'+miss[0]).scrollIntoView({block:'center'}); cToast('還有 '+miss.length+' 題沒作答'); return; }
+    if(!confirm('確定交卷？交卷後會立刻計分，並留下一次作答紀錄。')) return;
+    var r=await rpc('train_submit',{p_exam:T.exam.id,p_picks:T.picks});
+    try{ localStorage.removeItem(saveKey()); }catch(e){}
+    show('result','<div class="card tr-score '+(r.passed?'':'no')+'"><p>你的分數</p><strong>'+r.score+'</strong><p style="font-size:20px;font-weight:700">'+(r.passed?'恭喜及格':'未達 '+T.exam.pass_score+' 分，請再試一次')+'</p></div><div class="tr-note">正解會在'+roc(T.exam.end_date)+'截止後公布。</div>'+
+      (r.passed?'':'<button class="btn-submit" data-tr="exam" data-id="'+T.exam.id+'">重新測驗</button>')+'<button class="btn-submit ln" data-tr="go" data-v="home">回我的測驗</button>');
+  }
+  async function review(id){
+    var qs=await rpc('train_questions_get',{p_exam:id}), H=heads(qs);
+    show('review','<div class="page-title">'+E(ex(id).title)+'　題目與正解</div>'+qs.map(function(q,i){ return H[i].h+'<div class="card"><div class="tr-stem">'+H[i].n+'. '+E(q.stem)+'</div>'+q.options.map(function(o,k){ var ok=q.answer===k+1; return '<div class="tr-op'+(ok?' ok':'')+'"><span>('+(k+1)+')</span><span>'+E(o)+(ok?'（正解）':'')+'</span></div>'; }).join('')+'</div>'; }).join('')+'<button class="btn-submit ln" data-tr="go" data-v="home">回我的測驗</button>');
+  }
+
+  // ── 後台：成績 ──
+  function kind(d){ return d.best==null?'n':d.pass_at?'p':'f'; }
+  var KN={p:['及格','tr-p'],f:['未及格','tr-f'],n:['未作答','tr-n']};
+  async function scores(){
+    var L=T.home.exams.filter(function(x){return x.state!=='draft';});
+    if(!L.length) return show('scores','<div class="page-title">成績</div><div class="card tr-mut">還沒有開放過的測驗。</div>');
+    if(!L.some(function(x){return x.id===T.repId;})) T.repId=L[0].id;
+    T.rep=await rpc('train_admin_report',{p_exam:T.repId});
+    var c={p:0,f:0,n:0}, U={}; T.rep.forEach(function(d){ var k=kind(d); c[k]++; U[d.unit]=U[d.unit]||[0,0]; U[d.unit][1]++; if(k==='p') U[d.unit][0]++; });
+    var us=Object.keys(U); if(us.indexOf(T.fu)<0) T.fu='';
+    show('scores','<div class="page-title">成績</div><div class="tr-fl"><select id="tr-ex" aria-label="選擇測驗">'+L.map(function(x){ return '<option value="'+x.id+'"'+(x.id===T.repId?' selected':'')+'>'+E(x.title)+'（'+ST[x.state][0]+'）</option>'; }).join('')+'</select></div>'+
+      '<div class="tr-stats">'+[['p','已及格','#1C5E45'],['f','未及格','#A05252'],['n','未作答','#3b6cab']].map(function(x){ return '<button data-tr="fs" data-v="'+x[0]+'" class="'+(T.fs===x[0]?'on':'')+'" style="background:'+x[2]+'"><b>'+c[x[0]]+'</b>'+x[1]+'</button>'; }).join('')+'</div>'+
+      '<div class="card"><h3 style="margin-top:0">各單位及格人數</h3>'+us.map(function(u){ return '<div class="tr-ub"><span>'+E(u)+'</span><div class="tr-bar"><i style="width:'+(U[u][0]/U[u][1]*100)+'%"></i></div><span>'+U[u][0]+'／'+U[u][1]+'</span></div>'; }).join('')+'</div>'+
+      '<h3>名單</h3><div class="tr-filt"><select id="tr-fu" aria-label="單位"><option value="">全部單位</option>'+us.map(function(u){ return '<option'+(u===T.fu?' selected':'')+'>'+E(u)+'</option>'; }).join('')+'</select><input id="tr-kw" placeholder="搜尋姓名／員編" aria-label="搜尋姓名或員編" value="'+E(T.kw)+'"></div><div class="card" id="tr-list"></div><button class="btn-submit ln" data-tr="xls">下載 Excel</button>');
+    list();
+  }
+  function list(){
+    var kw=T.kw.trim(), D=T.rep.filter(function(d){ return (!T.fs||kind(d)===T.fs)&&(!T.fu||d.unit===T.fu)&&(!kw||d.name.indexOf(kw)>=0||d.emp_no.indexOf(kw)>=0); });
+    $('tr-list').innerHTML='<div class="tr-mut">共 '+D.length+' 人</div>'+D.map(function(d){ var k=KN[kind(d)]; return '<div class="tr-row"><b>'+E(d.name)+'</b><span class="tr-mut">'+E(d.unit)+(d.tries?'・考 '+d.tries+' 次':'')+'</span><span>'+(d.best==null?'':'<b>'+d.best+' 分</b> ')+'<span class="tr-tag '+k[1]+'">'+k[0]+'</span></span></div>'; }).join('');
+  }
+  async function xls(){
+    await ensureXLSX(); var x=ex(T.repId);
+    var ws=XLSX.utils.aoa_to_sheet([['員編','姓名','單位','職稱','結果','最高分','作答次數','及格時間','最後作答時間']].concat(T.rep.map(function(d){ return [d.emp_no,d.name,d.unit,d.title||'',KN[kind(d)][0],d.best==null?'':d.best,d.tries,rocT(d.pass_at),rocT(d.last_at)]; })));
+    ws['!cols']=[10,10,14,12,9,8,10,18,18].map(function(w){return {wch:w};}); ws['!autofilter']={ref:'A1:I'+(T.rep.length+1)};
+    var wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,'成績'); XLSX.writeFile(wb,x.title.replace(/[\\\/:*?"<>|]/g,'')+'_成績.xlsx');
+  }
+
+  // ── 後台：測驗管理 ──
+  function vManage(){
+    return '<div class="page-title">測驗管理</div><div class="card"><h3 style="margin-top:0">新增測驗</h3><label class="tr-file">上傳 Word 或 Excel 題目檔<input type="file" id="tr-file" accept=".docx,.xlsx,.xls"></label><p class="tr-mut" style="margin-top:8px">答案要先寫在檔案裡。Word 填在題號前的括號，例如「( 3 ) 1. 題目」；Excel 填在「答案」欄。上傳後會先列出來讓你核對。</p><button class="tr-lk" data-tr="tplw">下載 Word 範本</button> <button class="tr-lk" data-tr="tplx">下載 Excel 範本</button></div>'+
+      T.home.exams.map(function(x){ return '<div class="card">'+tag(x.state)+'<h3 style="font-size:18px;margin-top:8px">'+E(x.title)+'</h3><dl class="tr-info"><dt>期間</dt><dd>'+(x.start_date||x.end_date?range(x):'未設定')+'</dd><dt>題數</dt><dd>'+x.n+' 題，'+x.pass_score+' 分及格</dd></dl>'+
+        '<button class="btn-submit'+(x.state==='draft'?'':' ln')+'" data-tr="edit" data-id="'+x.id+'">'+(x.state==='draft'?'核對正解與設定':'查看題目與正解')+'</button>'+(x.state==='draft'?'<button class="tr-lk d" data-tr="del" data-id="'+x.id+'">刪除草稿</button>':'')+'</div>'; }).join('');
+  }
+  async function edit(id){ T.edit=await rpc('train_admin_get',{p_exam:id}); T.dirty=false; vEdit(); }
+  function bad(q){ var m=[]; if(!q.stem.trim()) m.push('缺題目'); if(q.options.some(function(o){return !o.trim();})) m.push('選項不足 4 個'); if(!q.answer) m.push('沒有正解'); return m; }
+  function badMsg(){ var b=T.edit.questions.filter(function(q){return bad(q).length;}).length; return b?'<div class="tr-note w">有 '+b+' 題需要補正，已用紅框標出。可以先存草稿，補好才能開放。</div>':'<div class="tr-note">共 '+T.edit.questions.length+' 題，題目、選項、正解都齊全。開放前請逐題核對。</div>'; }
+  function vEdit(keep){
+    var x=T.edit, d=!x.state||x.state==='draft', H=heads(x.questions), y=window.scrollY, can=x.state==='open'||x.state==='soon';
+    var set='<div class="card"><div class="tr-fl"><label for="tr-title">測驗名稱</label><input id="tr-title" data-f="title" value="'+E(x.title)+'"'+(d?'':' disabled')+'></div><div class="tr-2"><div class="tr-fl"><label for="tr-sd">開始日</label><input type="date" id="tr-sd" data-f="start_date" value="'+E(x.start_date||'')+'"'+(d?'':' disabled')+'><span class="tr-mut" id="tr-sdr">'+roc(x.start_date)+'</span></div><div class="tr-fl"><label for="tr-ed">截止日（當天仍可作答）</label><input type="date" id="tr-ed" data-f="end_date" value="'+E(x.end_date||'')+'"'+(d||can?'':' disabled')+'><span class="tr-mut" id="tr-edr">'+roc(x.end_date)+'</span></div><div class="tr-fl"><label for="tr-ps">及格分數</label><input type="number" min="1" max="100" id="tr-ps" data-f="pass_score" value="'+x.pass_score+'"'+(d?'':' disabled')+'></div></div><p class="tr-mut">應考對象：管理部在職同仁（含稽核室、法遵室、業務部、授信展業部），不含理事主席和留停人員。</p>'+(can?'<button class="btn-submit" data-tr="extend">延後截止日</button>':'')+'</div>';
+    var qs=x.questions.map(function(q,i){ var b=bad(q);
+      if(!d) return H[i].h+'<div class="card"><div class="tr-stem">'+H[i].n+'. '+E(q.stem)+'</div>'+q.options.map(function(o,k){ return '<div class="tr-op'+(q.answer===k+1?' ok':'')+'"><span>('+(k+1)+')</span><span>'+E(o)+'</span></div>'; }).join('')+'</div>';
+      return H[i].h+'<div class="card'+(b.length?' tr-miss':'')+'" id="tr-e'+i+'"><div class="tr-row" style="padding-top:0"><b>第 '+H[i].n+' 題</b><span class="tr-mut" style="color:#8a2f3b" id="tr-b'+i+'">'+b.join('、')+'</span><button class="tr-lk d" data-tr="qdel" data-i="'+i+'">刪除</button></div>'+(q.note?'<div class="tr-note w" style="margin-top:10px">'+E(q.note)+'</div>':'')+
+        '<div class="tr-fl" style="margin-top:10px"><label for="tr-an'+i+'">正解</label><select id="tr-an'+i+'" data-i="'+i+'" data-a="1"><option value="">請選擇</option>'+[1,2,3,4].map(function(k){ return '<option value="'+k+'"'+(q.answer===k?' selected':'')+'>('+k+')</option>'; }).join('')+'</select></div><textarea aria-label="題目" rows="3" data-i="'+i+'" data-s="1">'+E(q.stem)+'</textarea>'+q.options.map(function(o,k){ return '<div class="tr-eo"><b>('+(k+1)+')</b><textarea aria-label="選項 '+(k+1)+'" rows="2" data-i="'+i+'" data-o="'+k+'">'+E(o)+'</textarea></div>'; }).join('')+'</div>'; }).join('');
+    show('edit','<div class="page-title">'+(d?'核對正解與設定':'題目與正解')+'</div>'+(d?'<div id="tr-bm">'+badMsg()+'</div>':'<div class="tr-note">測驗已開放，題目與正解已鎖定。</div>')+set+qs+
+      (d?'<button class="btn-submit ln" data-tr="qadd">新增一題</button><button class="btn-submit ln" data-tr="save">儲存草稿</button><button class="btn-submit" data-tr="pub">正解已核對，開放測驗</button>':'')+'<button class="btn-submit ln" data-tr="go" data-v="manage">回測驗管理</button>');
+    if(keep) window.scrollTo(0,y);
+  }
+  async function save(){
+    var x=T.edit, ps=parseInt(x.pass_score,10); if(!(ps>=1&&ps<=100)) throw new Error('及格分數請填 1 到 100');
+    x.id=await rpc('train_admin_save',{p_exam:x.id||null,p:{title:x.title,pass_score:ps,start_date:x.start_date||'',end_date:x.end_date||'',questions:x.questions}});
+    x.state='draft'; T.dirty=false;
+  }
+  async function pub(){
+    var x=T.edit, i=x.questions.findIndex(function(q){return bad(q).length;});
+    if(i>=0){ $('tr-e'+i).scrollIntoView({block:'center'}); throw new Error('還有題目需要補正'); }
+    if(!x.start_date||!x.end_date||x.end_date<x.start_date) throw new Error('請先設定正確的開始日和截止日');
+    if(!confirm('確定開放「'+x.title+'」？\n期間：'+range(x)+'\n開放後題目與正解就不能再修改。')) return;
+    await save(); await rpc('train_admin_open',{p_exam:x.id}); await go('manage'); cToast('測驗已開放');
+  }
+
+  // ── 題目檔讀取 ──
+  var FW='（）０１２３４５６７８９．ＡＢＣＤ　\t', HW='()0123456789.ABCD  ';
+  function half(s){ return s.replace(/[（）０-９．ＡＢＣＤ　\t]/g,function(c){ return HW[FW.indexOf(c)]; }); }
+  function ansOf(v){ var s=half(String(v==null?'':v)).toUpperCase().replace(/[()\s.]/g,''); return /^[1-4]$/.test(s)?+s:/^[A-D]$/.test(s)?'ABCD'.indexOf(s)+1:null; }
+  function parseText(text){
+    var qs=[],q=null,part='',last=0,title='',inOpt=false,lastLine='';
+    function add(s){ // 上一行沒結束就直接接起來，否則換行
+      if(inOpt) q.options[q.options.length-1]+=s; else q.stem+=(q.stem&&/[。：？！:?!；;]$/.test(q.stem)?'\n':'')+s;
+    }
+    text.split(/\n/).forEach(function(raw){
+      var s=raw.replace(/[\u00a0\t　]+/g,' ').trim(); if(!s) return; var h=half(s), m;
+      if(/^第[一二三四五六七八九十]+(部分|部份|大題|單元)/.test(s)){ part=s; last=0; q=null; return; }
+      var a='',n=0,body='';
+      if(m=h.match(/^\(\s*([^()]{0,4}?)\s*\)\s*(\d{1,3})\s*[.、]\s*/) ){ // 「(1)1.5 倍」這種選項不能當成題號
+        var dec=/^\d/.test(h.slice(m[0].length)) && q && q.options.length<4 && ansOf(m[1])===q.options.length+1;
+        if(!dec){ a=m[1]; n=+m[2]; body=s.slice(m[0].length); } }
+      else if(m=h.match(/^(\d{1,3})\s*[.、]\s*\(\s*([1-4A-Da-d]?)\s*\)\s*/)){ a=m[2]; n=+m[1]; body=s.slice(m[0].length); }
+      else if((m=h.match(/^(\d{1,3})\s*[.、](?!\d)\s*/)) && (!q||q.options.length>=4)){ n=+m[1]; body=s.slice(m[0].length); }
+      if(n && (n===last+1 || (n===1 && (!q||q.options.length>=4)))){ q={part:part,stem:body,options:[],answer:ansOf(a),note:''}; qs.push(q); last=n; inOpt=false; return; }
+      if(!q){ if(!title && s.length>=5 && !/單位|姓名|日期/.test(s)) title=s; return; }
+      var k=q.options.length+1;
+      m=h.match(/^\(\s*([1-4A-D])\s*\)\s*/);
+      if(m && ansOf(m[1])===k){
+        // 同一行有多個選項時拆開
+        var pos=[0],from=m[0].length,j;
+        for(j=k+1;j<=4;j++){ var r=new RegExp('\\(\\s*['+j+'ABCD'[j-1]+']\\s*\\)'), t=h.slice(from).search(r); if(t<0) break; pos.push(from+t); from+=t+3; }
+        if(k===1 && pos.length!==4) pos=[0];
+        pos.forEach(function(p,z){ q.options.push(s.slice(p,pos[z+1]).replace(/^[(（][^)）]*[)）]\s*/,'').trim()); });
+        inOpt=true; return;
+      }
+      add(s);
+    });
+    qs.forEach(function(x){ if(x.options.length>4) x.options=x.options.slice(0,4); while(x.options.length<4) x.options.push('');
+      if([x.stem].concat(x.options).some(function(t){ return /[（(]\s*[1-4A-Da-d１-４]?\s*[)）]\s*[\d０-９]{1,3}\s*[.、．]\D/.test(t); })) x.note='內容裡疑似夾帶另一題，請對照原檔'; });
+    return {title:title,questions:qs};
+  }
+  function lib(url,name){ return window[name]?Promise.resolve():new Promise(function(ok,no){ var s=document.createElement('script'); s.src=url; s.onload=ok; s.onerror=function(){ no(new Error('元件載入失敗，請確認網路後再試')); }; document.head.appendChild(s); }); }
+  function zipLib(){ return lib('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js','JSZip'); }
+  var CN='零一二三四五六七八九十';
+  function numText(f,n){ if(/upperLetter/.test(f)) return String.fromCharCode(64+n); if(/lowerLetter/.test(f)) return String.fromCharCode(96+n); if(/chinese|taiwanese|ideograph/i.test(f)) return n<=10?CN[n]:n<20?'十'+CN[n-10]:CN[Math.floor(n/10)]+'十'+(n%10?CN[n%10]:''); return String(n); }
+  async function readDocx(file){
+    await zipLib(); var z=await JSZip.loadAsync(file), px=new DOMParser(), W='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+    async function xml(p){ var f=z.file(p); return f?px.parseFromString(await f.async('string'),'application/xml'):null; }
+    function els(n,t){ return n?Array.from(n.getElementsByTagNameNS(W,t)):[]; }
+    function v(n,a){ return n?n.getAttributeNS(W,a||'val'):null; }
+    var doc=await xml('word/document.xml'); if(!doc) throw new Error('這個檔案不是 Word（.docx）格式');
+    var nx=await xml('word/numbering.xml'), abs={}, nums={}, cnt={};
+    els(nx,'abstractNum').forEach(function(a){ var L={}; els(a,'lvl').forEach(function(l){ L[v(l,'ilvl')]={s:+(v(els(l,'start')[0])||1),f:v(els(l,'numFmt')[0])||'decimal',t:v(els(l,'lvlText')[0])||''}; }); abs[v(a,'abstractNumId')]=L; });
+    els(nx,'num').forEach(function(n){ var o={}; els(n,'lvlOverride').forEach(function(l){ var s=els(l,'startOverride')[0]; if(s) o[v(l,'ilvl')]=+v(s); }); nums[v(n,'numId')]={a:v(els(n,'abstractNumId')[0]),o:o,used:{}}; });
+    function auto(p){ // Word 自動編號不在文字裡，要自己算回來
+      var pr=els(p,'numPr')[0]; if(!pr) return ''; var N=nums[v(els(pr,'numId')[0])], i=+(v(els(pr,'ilvl')[0])||0); if(!N||!abs[N.a]||!abs[N.a][i]) return '';
+      var L=abs[N.a], c=cnt[N.a]=cnt[N.a]||{};
+      if(N.o[i]!=null&&!N.used[i]){ N.used[i]=1; c[i]=N.o[i]; } else c[i]=c[i]==null?L[i].s:c[i]+1;
+      Object.keys(c).forEach(function(k){ if(+k>i) delete c[k]; });
+      if(L[i].f==='bullet'||L[i].f==='none') return '';
+      return L[i].t.replace(/%(\d)/g,function(m,d){ var k=d-1; return L[k]?numText(L[k].f,c[k]==null?L[k].s:c[k]):''; })+' ';
+    }
+    function ptext(p){ var o=''; (function walk(n){ Array.from(n.childNodes).forEach(function(c){ var t=c.localName; if(t==='Fallback'||t==='pPr'||(t==='p'&&c.namespaceURI===W)) return; if(c.namespaceURI===W&&t==='t') o+=c.textContent; else if(t==='tab') o+=' '; else if(t==='br'||t==='cr') o+='\n'; else walk(c); }); })(p); return o; }
+    var r=parseText(els(doc,'p').filter(function(p){ for(var n=p.parentNode;n;n=n.parentNode) if(n.localName==='Fallback') return false; return true; }).map(function(p){ return auto(p)+ptext(p); }).join('\n'));
+    if(!r.title){ var hs=Object.keys(z.files).filter(function(f){return /^word\/header\d*\.xml$/.test(f);}); for(var i=0;i<hs.length&&!r.title;i++) r.title=els(await xml(hs[i]),'p').map(ptext).join('').trim(); }
+    return r;
+  }
+  async function readXls(file){
+    await ensureXLSX(); var wb=XLSX.read(await file.arrayBuffer(),{type:'array'}), rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:false,defval:''});
+    var hi=rows.findIndex(function(r){ var s=r.map(String); return s.some(function(c){return /題目/.test(c);})&&s.some(function(c){return /答案|正解/.test(c);}); });
+    if(hi<0) throw new Error('找不到標題列。第一列要有「題目、選項1～4、答案」，可以先下載 Excel 範本。');
+    var c={o:[]}; rows[hi].forEach(function(t,i){ t=half(String(t)).replace(/\s/g,''); var m; if(/部分|部份|大題|單元/.test(t)) c.p=i; else if(/答案|正解/.test(t)) c.a=i; else if(m=t.match(/^選項?\(?([1-4A-D])\)?$/)) c.o[ansOf(m[1])-1]=i; else if(/題目/.test(t)) c.s=i; });
+    if(c.s==null||c.a==null||[0,1,2,3].some(function(k){return c.o[k]==null;})) throw new Error('欄位不齊，需要「題目、選項1、選項2、選項3、選項4、答案」。');
+    var part='', qs=[]; rows.slice(hi+1).forEach(function(r){ var g=function(i){ return i==null?'':String(r[i]==null?'':r[i]).trim(); }; if(g(c.p)) part=g(c.p); if(!g(c.s)&&!c.o.some(function(i){return g(i);})) return; qs.push({part:part,stem:g(c.s),options:c.o.map(g),answer:ansOf(g(c.a)),note:''}); });
+    return {title:'',questions:qs};
+  }
+  async function upload(f){
+    var n=f.name.toLowerCase(), r;
+    if(/\.docx$/.test(n)) r=await readDocx(f); else if(/\.xlsx?$/.test(n)) r=await readXls(f);
+    else throw new Error(/\.doc$/.test(n)?'舊版 .doc 不能讀，請先用 Word 另存成 .docx。':'只能上傳 .docx、.xlsx 或 .xls。');
+    if(!r.questions.length) throw new Error('沒有讀到題目。請確認題號寫成「( 3 ) 1. 題目」，選項寫成 (1)～(4)，或下載範本對照。');
+    if(r.questions.length>200) throw new Error('一份測驗最多 200 題。');
+    T.edit={id:null,title:(r.title||f.name.replace(/\.[^.]+$/,'')).slice(0,80),pass_score:80,start_date:'',end_date:'',questions:r.questions}; T.dirty=true; vEdit();
+  }
+  var SAMPLE=[['第一部分：資通安全','收到不明郵件附件時，下列何者正確？','立即開啟','轉寄給同事','不開啟並通報資訊單位','關閉防毒軟體後再開啟',3],['第一部分：資通安全','下列何者是較安全的密碼做法？','使用生日','各系統使用不同的高強度密碼','貼在螢幕旁','與同事共用',2],['第二部分：法令遵循','發現疑似異常交易時，應該怎麼做？','依規定通報','當作沒看到','告訴親友','等客戶自己說明',1]];
+  function dl(b,n){ var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=n; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); },5000); }
+  async function tplx(){ await ensureXLSX(); var ws=XLSX.utils.aoa_to_sheet([['部分','題目','選項1','選項2','選項3','選項4','答案']].concat(SAMPLE)); ws['!cols']=[20,44,24,24,24,24,8].map(function(w){return {wch:w};}); var wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,'題目'); XLSX.writeFile(wb,'測驗題目範本.xlsx'); }
+  async function tplw(){
+    await zipLib(); var L=['（測驗名稱寫在這一行）'],p='',k=0; SAMPLE.forEach(function(s){ if(s[0]!==p){ p=s[0]; k=0; L.push('',p); } k++; L.push('( '+s[6]+' ) '+k+'. '+s[1]); [2,3,4,5].forEach(function(i){ L.push('    ('+(i-1)+') '+s[i]); }); });
+    var z=new JSZip(), H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+    z.file('[Content_Types].xml',H+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+    z.file('_rels/.rels',H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+    z.file('word/document.xml',H+'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+L.map(function(t){ return '<w:p><w:r><w:rPr><w:rFonts w:eastAsia="標楷體"/><w:sz w:val="28"/></w:rPr><w:t xml:space="preserve">'+E(t)+'</w:t></w:r></w:p>'; }).join('')+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="600" w:footer="600" w:gutter="0"/></w:sectPr></w:body></w:document>');
+    dl(await z.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}),'測驗題目範本.docx');
+  }
+
+  // ── 事件 ──
+  var ACT={
+    go:async function(d){ if(leaveOk()) await go(d.v); }, exam:function(d){ return exam(d.id); }, submit:submit, review:function(d){ return review(d.id); },
+    fs:async function(d){ T.fs=T.fs===d.v?'':d.v; document.querySelectorAll('.tr-stats button').forEach(function(b){ b.classList.toggle('on',b.dataset.v===T.fs); }); list(); },
+    xls:xls, tplx:tplx, tplw:tplw, edit:function(d){ return edit(d.id); },
+    del:async function(d){ if(!confirm('確定刪除「'+ex(d.id).title+'」的草稿？刪除後無法復原。')) return; await rpc('train_admin_delete',{p_exam:d.id}); await go('manage'); },
+    qdel:async function(d){ if(!confirm('確定刪除這一題？')) return; T.edit.questions.splice(+d.i,1); T.dirty=true; vEdit(true); },
+    qadd:async function(){ var L=T.edit.questions; L.push({part:L.length?L[L.length-1].part:'',stem:'',options:['','','',''],answer:null,note:''}); T.dirty=true; vEdit(); $('tr-e'+(L.length-1)).scrollIntoView({block:'center'}); },
+    save:async function(){ await save(); cToast('草稿已儲存'); }, pub:pub,
+    extend:async function(){ var v=$('tr-ed').value; if(!confirm('截止日改為'+roc(v)+'？')) return; await rpc('train_admin_extend',{p_exam:T.edit.id,p_end:v}); T.dirty=false; await edit(T.edit.id); cToast('截止日已更新'); }
+  };
+  document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-tr]'); if(b) run(function(){ return ACT[b.dataset.tr](b.dataset); }); });
+  function onEdit(t){
+    var d=t.dataset, x=T.edit;
+    if(d.f){ x[d.f]=t.value; if(t.type==='date') $(t.id+'r').textContent=roc(t.value); T.dirty=true; return; }
+    if(d.i==null) return; var q=x.questions[+d.i];
+    if(d.a) q.answer=t.value?+t.value:null; else if(d.s) q.stem=t.value; else if(d.o!=null) q.options[+d.o]=t.value; else return;
+    T.dirty=true; var b=bad(q); $('tr-b'+d.i).textContent=b.join('、'); $('tr-e'+d.i).classList.toggle('tr-miss',!!b.length); $('tr-bm').innerHTML=badMsg();
+  }
+  document.addEventListener('input',function(e){ var t=e.target; if(!t.closest||!t.closest('#p-train')) return; if(t.id==='tr-kw'){ T.kw=t.value; list(); } else if(T.view==='edit') onEdit(t); });
+  document.addEventListener('change',function(e){ var t=e.target; if(!t.closest||!t.closest('#p-train')) return;
+    if(t.dataset.q!=null){ var i=+t.dataset.q; T.picks[i]=+t.value; $('tr-q'+i).classList.remove('tr-miss'); prog(); try{ var a=[]; for(var k=0;k<T.qs.length;k++) a.push(T.picks[k]||null); localStorage.setItem(saveKey(),JSON.stringify(a)); }catch(x){} }
+    else if(t.id==='tr-ex'){ T.repId=t.value; T.fs=''; T.fu=''; T.kw=''; run(scores); }
+    else if(t.id==='tr-fu'){ T.fu=t.value; list(); }
+    else if(t.id==='tr-file'){ var f=t.files[0]; t.value=''; if(f) run(function(){ return upload(f); }); }
+  });
+  return { open:open, leaveOk:leaveOk,
+    reset:function(){ T.home=null; T.dirty=false; T.edit=null; T.rep=null; T.repId=''; T.view='home'; rpc('train_home').then(function(h){ if(!T.home){ T.home=h; label(); } }).catch(function(){}); },
+    _parse:parseText };
+})();
 
 </script>
 <div id="trip-print" aria-hidden="true"></div>

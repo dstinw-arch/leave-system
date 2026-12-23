@@ -1,4 +1,4 @@
-const CACHE_NAME = 'leave-system-v187';
+const CACHE_NAME = 'leave-system-v189';
 const ASSETS = [
   '/leave-system/',
   '/leave-system/index.html',
